@@ -1,4 +1,4 @@
-import type { FilterType } from '../hooks/useTasks';
+import type { FilterType } from '../context/TaskContext';
 
 interface FilterBarProps {
   currentFilter: FilterType;

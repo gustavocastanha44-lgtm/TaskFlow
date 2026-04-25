@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { ClipboardList, CheckCircle2, Clock, AlertTriangle } from 'lucide-react';
-import { useTasks } from '../hooks/useTasks';
+import { useTasks } from '../context/TaskContext';
 import { StatCard } from '../components/StatCard';
 import { BarChart } from '../components/BarChart';
 import { DonutChart } from '../components/DonutChart';

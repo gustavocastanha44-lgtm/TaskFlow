@@ -1,17 +1,19 @@
 import { useState, useMemo } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { Header } from './components/Header';
 import { ProgressBar } from './components/ProgressBar';
 import { FilterBar } from './components/FilterBar';
 import { TaskForm } from './components/TaskForm';
 import { TaskItem } from './components/TaskItem';
-import { useTasks } from './hooks/useTasks';
-import type { FilterType } from './hooks/useTasks';
+import { Auth } from './components/Auth';
+import { useTasks } from './context/TaskContext';
+import type { FilterType } from './context/TaskContext';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { CalendarPage } from './pages/CalendarPage';
+import { Loader2 } from 'lucide-react';
 
 function TasksPage() {
-  const { tasks, addTask, toggleTask, deleteTask } = useTasks();
+  const { tasks, loading, addTask, toggleTask, deleteTask } = useTasks();
   const [filter, setFilter] = useState<FilterType>('all');
 
   const completedCount = tasks.filter(t => t.completed).length;
@@ -24,6 +26,14 @@ function TasksPage() {
       default: return tasks;
     }
   }, [tasks, filter]);
+
+  if (loading) {
+    return (
+      <div className="flex-grow flex items-center justify-center">
+        <Loader2 className="animate-spin text-brand-500" size={40} />
+      </div>
+    );
+  }
 
   return (
     <main className="flex-grow max-w-3xl w-full mx-auto px-4 py-8 flex flex-col">
@@ -61,6 +71,12 @@ function TasksPage() {
 }
 
 function App() {
+  const { user, session } = useTasks();
+
+  if (!user && !session) {
+    return <Auth />;
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       <Header />
@@ -68,6 +84,7 @@ function App() {
         <Route path="/" element={<TasksPage />} />
         <Route path="/analytics" element={<AnalyticsPage />} />
         <Route path="/calendar" element={<CalendarPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>
   );

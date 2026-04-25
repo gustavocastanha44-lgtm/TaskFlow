@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
-import type { Category, Priority } from '../hooks/useTasks';
+import type { Category, Priority } from '../context/TaskContext';
 
 interface TaskFormProps {
   onAdd: (title: string, priority: Priority, category: Category, dueDate: string) => void;

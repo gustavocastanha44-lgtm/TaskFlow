@@ -5,7 +5,7 @@ import {
 } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useTasks } from '../hooks/useTasks';
+import { useTasks } from '../context/TaskContext';
 import { TaskItem } from '../components/TaskItem';
 
 export function CalendarPage() {

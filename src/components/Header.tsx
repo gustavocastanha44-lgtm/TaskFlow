@@ -1,7 +1,9 @@
 import { CheckSquare, BarChart2, Calendar, LogOut } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
+import { useTasks } from '../context/TaskContext';
 
 export function Header() {
+  const { signOut } = useTasks();
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${
       isActive
@@ -31,7 +33,10 @@ export function Header() {
           </NavLink>
         </nav>
 
-        <button className="flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-red-500 transition-colors">
+        <button 
+          onClick={signOut}
+          className="flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-red-500 transition-colors"
+        >
           <LogOut size={16} />
           <span className="hidden md:inline">Sair</span>
         </button>
