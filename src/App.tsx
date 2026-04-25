@@ -7,7 +7,7 @@ import { TaskForm } from './components/TaskForm';
 import { TaskItem } from './components/TaskItem';
 import { Auth } from './components/Auth';
 import { useTasks } from './context/TaskContext';
-import type { FilterType } from './context/TaskContext';
+import type { FilterType } from './types';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { CalendarPage } from './pages/CalendarPage';
 import { Loader2 } from 'lucide-react';

@@ -3,7 +3,7 @@ import { Trash2, Calendar as CalendarIcon, ChevronDown, ChevronUp, Plus, CheckCi
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { useTasks } from '../context/TaskContext';
-import type { Task } from '../context/TaskContext';
+import type { Task } from '../types';
 
 interface TaskItemProps {
   task: Task;

@@ -1,4 +1,4 @@
-import type { FilterType } from '../context/TaskContext';
+import type { FilterType } from '../types';
 
 interface FilterBarProps {
   currentFilter: FilterType;
